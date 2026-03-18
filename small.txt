@@ -1,0 +1,30 @@
+.MODEL SMALL
+.STACK 100H
+
+.DATA
+ARR DB 25H, 10H, 30H, 05H, 15H
+SMALL DB ?
+
+.CODE
+MAIN:
+    MOV AX, @DATA
+    MOV DS, AX
+
+    LEA SI, ARR
+    MOV AL, [SI]   ; assume first is smallest
+    MOV CX, 5
+
+CHECK:
+    CMP AL, [SI]
+    JC SKIP
+    MOV AL, [SI]
+
+SKIP:
+    INC SI
+    LOOP CHECK
+
+    MOV SMALL, AL
+
+    MOV AH, 4CH
+    INT 21H
+END MAIN

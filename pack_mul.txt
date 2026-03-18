@@ -1,0 +1,49 @@
+.MODEL SMALL
+.STACK 100H
+
+.DATA
+NUM1 DB 25H
+NUM2 DB 12H
+RES  DW ?
+
+.CODE
+MAIN:
+    MOV AX, @DATA
+    MOV DS, AX
+
+    ; --- Unpack NUM1 ---
+    MOV AL, NUM1
+    MOV AH, AL
+    AND AL, 0FH        ; lower digit
+    MOV BL, AH
+    AND BL, 0F0H
+    SHR BL, 4          ; upper digit
+    MOV BH, 10
+    MUL BH             ; upper * 10
+    ADD AL, BL         ; AL = actual number
+
+    MOV CL, AL         ; store NUM1 value
+
+    ; --- Unpack NUM2 ---
+    MOV AL, NUM2
+    MOV AH, AL
+    AND AL, 0FH
+    MOV BL, AH
+    AND BL, 0F0H
+    SHR BL, 4
+    MOV BH, 10
+    MUL BH
+    ADD AL, BL         ; AL = actual number
+
+    ; --- Multiply ---
+    MOV BL, AL
+    MOV AL, CL
+    MUL BL             ; AX = result
+
+    AAM                ; convert to unpacked BCD
+
+    MOV RES, AX
+
+    MOV AH, 4CH
+    INT 21H
+END MAIN

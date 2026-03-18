@@ -1,0 +1,22 @@
+.MODEL SMALL
+.STACK 100H
+
+.DATA
+NUM1 DB 25H
+NUM2 DB 37H
+RES  DB ?
+
+.CODE
+MAIN:
+    MOV AX, @DATA
+    MOV DS, AX
+
+    MOV AL, NUM1
+    ADD AL, NUM2
+    DAA          ; adjust packed BCD
+
+    MOV RES, AL
+
+    MOV AH, 4CH
+    INT 21H
+END MAIN

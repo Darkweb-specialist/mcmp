@@ -1,0 +1,22 @@
+.MODEL SMALL
+.STACK 100H
+
+.DATA
+NUM1 DB 05H
+NUM2 DB 04H
+RES  DW ?
+
+.CODE
+MAIN:
+    MOV AX, @DATA
+    MOV DS, AX
+
+    MOV AL, NUM1
+    MOV BL, NUM2
+    MUL BL        ; AX = AL * BL
+
+    MOV RES, AX
+
+    MOV AH, 4CH
+    INT 21H
+END MAIN
